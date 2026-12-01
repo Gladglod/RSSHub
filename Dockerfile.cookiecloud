@@ -1,0 +1,9 @@
+# 基于官方已经打包好 Puppeteer 的镜像，避免重复构建，加快速度
+FROM diygod/rsshub:chromium-bundled
+
+# 将 rsshub-cookiecloud 的代码复制到容器内的指定路径
+# 目标路径必须与启动命令中的路径一致
+COPY rsshub-cookiecloud /app/cookiecloud
+
+# 覆盖默认的启动命令，改为运行 rsshub-cookiecloud 的注入脚本
+CMD ["node", "/app/cookiecloud/index.js"]
